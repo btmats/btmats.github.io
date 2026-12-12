@@ -1,0 +1,194 @@
+/* ============================================================
+   btmats · 2026 圣诞限定皮肤设计变量
+   配色取自《圣诞节文化百科与现代风尚指南》：
+   圣诞深红 + 松叶深绿 + 鎏金 + 奶油暖白
+   ============================================================ */
+:root {
+  /* ── 浅色：暖冬红丝绒 + 奶油白 ──────────────────────── */
+  --c-paper: #FAF4E8;
+  --c-ink: #231915;
+  --c-gray-700: #6A584C;
+  --c-gray-400: #968476;
+  --c-line: #E4D5BE;
+  --c-paper-tint: #F3E9D8;
+  --c-terracotta: #9E2025;
+  --c-terracotta-soft: #C49128;
+  --c-selection: rgba(158, 32, 37, 0.12);
+  --c-redact: #3A2922;
+  --c-veil: rgba(250, 244, 232, 0.88);
+  --c-glow: rgba(230, 185, 78, 0.14);
+  --shadow-lift: 0 12px 30px -16px rgba(56, 32, 16, 0.22);
+
+  /* ── 圣诞限定专属语义变量 ────────────────────────────── */
+  --bg-card: #FFFDF8;
+  --bg-hero: linear-gradient(135deg, #163A2B 0%, #1F4E3A 56%, #284232 100%);
+  --crimson: #8F1D22;
+  --crimson-bright: #B8292F;
+  --pine: #163A2B;
+  --gold: #C49128;
+  --gold-bright: #E6B94E;
+  --gold-soft: rgba(196, 145, 40, 0.16);
+
+  /* ── 圣诞限定信封（松叶深绿卡纸 + 圣诞红丝绒内衬 + 象牙信纸）── */
+  --c-desk: #EFE6D6;
+  --c-desk-vignette: rgba(58, 42, 24, 0.18);
+  --c-wax-ring: rgba(230, 185, 78, 0.65);
+  --env-back: #112C21;
+  --env-pocket-l: #183E2E;
+  --env-pocket-r: #153728;
+  --env-pocket-b: #1D4936;
+  --env-flap: #1F4E3A;
+  --env-flap-edge: rgba(230, 185, 78, 0.48);
+  --env-liner-bg: #8C1D22;
+  --env-liner-ink: rgba(244, 206, 116, 0.28);
+  --env-shadow: rgba(20, 32, 24, 0.34);
+  --env-crease: rgba(8, 22, 16, 0.28);
+  --letter-bg: #FFFDF8;
+  --letter-bg-2: #F7EFE0;
+  --letter-border: #D8C29C;
+  --letter-frame: rgba(143, 29, 34, 0.28);
+  --letter-rule-line: rgba(160, 126, 74, 0.13);
+  --letter-shadow: rgba(24, 18, 12, 0.34);
+  --letter-grain: 0.055;
+
+  /* ── 字体 ────────────────────────────────────────────── */
+  --f-serif-latin: "EB Garamond", "Times New Roman", "Georgia";
+  --f-serif-cjk: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun";
+  --f-sans-latin: "IBM Plex Sans", "Helvetica Neue", "Arial";
+  --f-sans-cjk: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+  --f-serif: var(--f-serif-latin), var(--f-serif-cjk), serif;
+  --f-sans: var(--f-sans-latin), var(--f-sans-cjk), sans-serif;
+  --f-mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+
+  /* ── 字号与行高 ──────────────────────────────────────── */
+  --fs-display: 30px;
+  --fs-h1: 40px;
+  --fs-h2: 24px;
+  --fs-h3: 19px;
+  --fs-list: 21px;
+  --fs-quote: 20px;
+  --fs-body: 17.5px;
+  --fs-lead: 15px;
+  --fs-meta: 13px;
+  --fs-tag: 12.5px;
+
+  --lh-display: 1.30;
+  --lh-h1: 1.35;
+  --lh-h2: 1.50;
+  --lh-h3: 1.60;
+  --lh-quote: 1.75;
+  --lh-body: 1.90;
+  --lh-lead: 1.70;
+
+  /* ── 间距 ────────────────────────────────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+  --sp-11: 160px;
+
+  --sp-head: 48px;
+  --sp-item: 34px;
+  --sp-para: 26px;
+
+  --w-line: 1px;
+  --w-quote: 2px;
+
+  --t-fade: 200ms;
+  --t-underline: 220ms;
+  --t-reveal: 400ms;
+  --t-color: 200ms;
+  --e-standard: cubic-bezier(0.2, 0, 0, 1);
+  --e-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --e-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --w-page: 720px;
+  --w-about: 640px;
+  --w-date: 80px;
+  --w-toc: 180px;
+  --g-col: 16px;
+  --pad-page: 48px;
+  --grain-opacity: 0.035;
+
+  color-scheme: light;
+}
+
+/* ── 深色（圣诞默认）：平安夜松林壁炉暗色 ─────────────────── */
+:root[data-theme="dark"] {
+  --c-paper: #0D1813;
+  --c-ink: #F5ECE0;
+  --c-gray-700: #BEB2A2;
+  --c-gray-400: #877E72;
+  --c-line: #264034;
+  --c-paper-tint: #15271F;
+  --c-terracotta: #DFB04A;
+  --c-terracotta-soft: #C9383E;
+  --c-selection: rgba(223, 176, 74, 0.16);
+  --c-redact: #31473C;
+  --c-veil: rgba(13, 24, 19, 0.88);
+  --c-glow: rgba(244, 206, 116, 0.11);
+  --shadow-lift: 0 16px 36px -14px rgba(0, 0, 0, 0.58);
+
+  --bg-card: #13231C;
+  --bg-hero: linear-gradient(135deg, #5E1418 0%, #7C1B20 48%, #163A2B 100%);
+  --crimson: #C9383E;
+  --crimson-bright: #E25258;
+  --pine: #255843;
+  --gold: #DFB04A;
+  --gold-bright: #F4CE74;
+  --gold-soft: rgba(223, 176, 74, 0.14);
+
+  --c-desk: #0A1410;
+  --c-desk-vignette: rgba(0, 0, 0, 0.55);
+  --c-wax-ring: rgba(244, 206, 116, 0.65);
+  --env-back: #112B20;
+  --env-pocket-l: #173B2C;
+  --env-pocket-r: #143426;
+  --env-pocket-b: #1C4735;
+  --env-flap: #1F4E3A;
+  --env-flap-edge: rgba(230, 185, 78, 0.45);
+  --env-liner-bg: #8C1D22;
+  --env-liner-ink: rgba(244, 206, 116, 0.28);
+  --env-shadow: rgba(0, 0, 0, 0.65);
+  --env-crease: rgba(0, 0, 0, 0.36);
+  --letter-bg: #FFFDF7;
+  --letter-bg-2: #F6ECDC;
+  --letter-border: #D8C29C;
+  --letter-frame: rgba(143, 29, 34, 0.28);
+  --letter-rule-line: rgba(160, 126, 74, 0.14);
+  --letter-shadow: rgba(0, 0, 0, 0.65);
+  --letter-grain: 0.055;
+  --grain-opacity: 0.05;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --fs-display: 26px;
+    --fs-h1: 28px;
+    --fs-h2: 21px;
+    --fs-h3: 18px;
+    --fs-list: 19px;
+    --fs-quote: 18px;
+    --fs-body: 16.5px;
+    --fs-lead: 14.5px;
+    --fs-meta: 12.5px;
+    --fs-tag: 12px;
+
+    --lh-h1: 1.40;
+    --lh-h2: 1.55;
+    --lh-body: 1.85;
+
+    --sp-head: 24px;
+    --sp-item: 26px;
+    --sp-para: 24px;
+    --pad-page: 18px;
+  }
+}

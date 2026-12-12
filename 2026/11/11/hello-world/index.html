@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* 圣诞限定皮肤：默认「平安夜松林暗色」，支持切「暖冬奶油亮色」 */
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('btmats-xmas-theme'); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') saved = 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
+<title>Hello, World · btmats</title>
+<meta name="description" content="初次见面，我是 btmats。这里会记录生活点滴和项目过程。">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0D1813">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://btmats.github.io/2026/11/11/hello-world/">
+<meta property="og:title" content="Hello, World">
+<meta property="og:description" content="初次见面，我是 btmats。这里会记录生活点滴和项目过程。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="btmats">
+<meta property="og:url" content="https://btmats.github.io/2026/11/11/hello-world/">
+
+<meta property="article:published_time" content="2026-11-11T14:50:00.000Z">
+
+<link rel="preconnect" href="https://fonts.googleapis.cn" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=EB+Garamond:ital,wght@0,400;0,500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=EB+Garamond:ital,wght@0,400;0,500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500&amp;display=swap"></noscript>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script>if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-reveal');try{if(sessionStorage.getItem('btmats-from-envelope')==='1'){sessionStorage.removeItem('btmats-from-envelope');document.documentElement.classList.add('from-envelope');}}catch(e){}}</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="is-post">
+  <div class="xmas-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  
+    <a class="skip" href="#main">跳到正文</a>
+    <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+    <div class="fairy-strand" id="fairyStrand" aria-label="可互动圣诞彩灯"></div>
+    
+<header class="site-head">
+  <div class="wrap">
+    <div class="masthead">
+      <div class="brand-wrap">
+        <p class="site-brand">
+          <button class="santa-hat-btn" id="santaHatBtn" type="button" title="点一下圣诞帽" aria-label="点击圣诞帽">
+            <svg viewBox="0 0 40 34" width="30" height="26" aria-hidden="true">
+              <path d="M6 26 C8 12 20 5 33 10 C28 15 27 20 29 26 Z" fill="#B52227"/>
+              <rect x="4" y="24" width="27" height="6" rx="3" fill="#FFFDF8" stroke="#D2C2A8" stroke-width="1"/>
+              <circle cx="34" cy="11" r="4.2" fill="#FFFDF8" stroke="#D2C2A8" stroke-width="1"/>
+            </svg>
+          </button>
+          <a href="/blog/">btmats</a>
+        </p>
+        <button class="wreath-btn" id="wreathBtn" type="button" title="点击冬青圣诞花环">
+          <svg viewBox="0 0 28 28" width="20" height="20" aria-hidden="true">
+            <circle cx="14" cy="14" r="9" fill="none" stroke="#246346" stroke-width="5"/>
+            <circle cx="14" cy="14" r="9" fill="none" stroke="#36825E" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="10" cy="8" r="1.6" fill="#D43036"/>
+            <circle cx="18" cy="8" r="1.6" fill="#D43036"/>
+            <circle cx="20" cy="18" r="1.6" fill="#D43036"/>
+            <path d="M11 22 L14 19 L17 22 L14 25 Z" fill="#C9282E"/>
+          </svg>
+          <span>冬日限定</span>
+        </button>
+      </div>
+
+      <div class="site-bar">
+        <nav class="site-nav" aria-label="主导航">
+          
+            
+            <a class="site-nav__link" href="/blog/">首页</a>
+          
+            
+            <a class="site-nav__link" href="/tags/">标签</a>
+          
+            
+            <a class="site-nav__link" href="/about/">关于</a>
+          
+        </nav>
+        <div class="xmas-tools">
+          <button class="xmas-btn" id="musicBtn" type="button" title="播放八音盒圣诞颂歌">♫ 八音盒</button>
+          <button class="xmas-btn" id="snowBtn" type="button" title="切换飘雪密度">❄ 微雪</button>
+          <a class="xmas-btn xmas-btn--crimson" href="/" title="回到圣诞信封封面">✉ 圣诞信封</a>
+          <button class="xmas-btn" type="button" data-theme-toggle aria-label="切换昼夜主题">☀ 暖冬亮色</button>
+        </div>
+      </div>
+    </div>
+    <hr class="rule">
+  </div>
+</header>
+
+    <main class="main wrap" id="main">
+      
+<div class="article-shell">
+  <article class="article">
+    <header class="article__head">
+      <p class="kicker">
+        <span class="kicker__dot" aria-hidden="true"></span>
+        
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
+        
+      </p>
+      <h1 class="article__title">Hello, World</h1>
+      <p class="article__meta">
+        <time datetime="2026-11-11T14:50:00.000Z">2026 · 11 · 11</time>
+        
+          <span class="sep" aria-hidden="true">·</span>
+          <span>修订于 <time datetime="2026-12-12T11:23:53.101Z">2026 · 12 · 12</time></span>
+        
+        <span class="sep" aria-hidden="true">·</span>
+        <span>约 76 字</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>阅读 1 分钟</span>
+        
+          <span class="sep" aria-hidden="true">·</span>
+          <span>btmats</span>
+        
+      </p>
+    </header>
+    <hr class="article__rule">
+    <div class="prose">
+      <p>你好呀，初次见面，我是btmats，这是我的第一篇文章。</p>
+<p>首先，感谢你点进我的博客。我会在这里记录生活点滴和项目过程，也希望你能在这里收获哪怕一点点对你有用的思考。</p>
+<p>来日方长，感谢相遇。</p>
+
+    </div>
+    <div class="article__end" aria-hidden="true">
+      <span class="article__end-mark"></span>
+    </div>
+    
+      <ul class="article__tags">
+        
+          <li><a class="item__tag" href="/tags/%E7%94%9F%E6%B4%BB/">#生活</a></li>
+        
+      </ul>
+    
+    
+      <nav class="post-nav" aria-label="上下篇">
+        
+          <span class="post-nav__spacer" aria-hidden="true"></span>
+        
+        
+          <a class="post-nav__item post-nav__item--next" href="/2026/11/26/devlog-1/">
+            <span class="post-nav__label">下一篇 →</span>
+            <span class="post-nav__title">开发日志1</span>
+          </a>
+        
+      </nav>
+    
+  </article>
+
+  
+</div>
+
+    </main>
+    
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__top">
+      <div class="site-foot__brand">
+        <p class="site-foot__name"><span class="site-brand__mark" aria-hidden="true"></span>btmats <span class="foot-xmas-tag">✦ Christmas 2026</span></p>
+        <p class="site-foot__tagline">写代码、读书，和一些没用的实验</p>
+      </div>
+      <nav class="site-foot__nav" aria-label="页脚导航">
+        
+          <a href="/blog/">首页</a>
+        
+          <a href="/tags/">标签</a>
+        
+          <a href="/about/">关于</a>
+        
+        <a href="/">圣诞信封</a>
+      </nav>
+    </div>
+    <div class="site-foot__bottom">
+      <span>&copy; 2026 btmats · Merry Christmas &amp; 岁末平安喜乐</span>
+      <span>以 Hexo 构建 · 圣诞限定皮肤</span>
+    </div>
+  </div>
+</footer>
+
+    <a class="to-top" href="#main" aria-label="回到顶部" title="回到顶部" data-to-top>
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+    </a>
+  
+  <div class="xmas-toast" id="xmasToast" role="status" aria-live="polite"></div>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
